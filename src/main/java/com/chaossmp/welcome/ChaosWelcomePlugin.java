@@ -15,12 +15,12 @@ public class ChaosWelcomePlugin extends JavaPlugin {
         }
 
         getServer().getPluginManager().registerEvents(welcomeMenu, this);
-        getLogger().info("ChaosWelcome запущено!");
+        getLogger().info("ChaosWelcome запущен!");
     }
 
     @Override
     public void onDisable() {
-        getLogger().info("ChaosWelcome зупинено.");
+        getLogger().info("ChaosWelcome остановлен.");
     }
 
     public WelcomeMenu getWelcomeMenu() {
