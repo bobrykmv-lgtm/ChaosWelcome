@@ -2,19 +2,19 @@ name: ChaosWelcome
 version: 1.0.0
 main: com.chaossmp.welcome.ChaosWelcomePlugin
 api-version: '1.21'
-description: Вітальна GUI-панель після реєстрації для Chaos SMP
+description: Приветственная GUI-панель после регистрации для Chaos SMP
 
 commands:
   welcomemenu:
-    description: Відкриває вітальну панель Chaos SMP
+    description: Открывает приветственную панель Chaos SMP
     usage: /<command> [reload]
     aliases: [wm, welcome]
     permission: chaoswelcome.use
 
 permissions:
   chaoswelcome.use:
-    description: Доступ до команди /welcomemenu
+    description: Доступ к команде /welcomemenu
     default: true
   chaoswelcome.admin:
-    description: Доступ до перезавантаження конфігурації (/welcomemenu reload)
+    description: Доступ к перезагрузке конфигурации (/welcomemenu reload)
     default: op
