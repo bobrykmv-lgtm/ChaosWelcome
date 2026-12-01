@@ -68,23 +68,23 @@ public class WelcomeMenu implements CommandExecutor, Listener {
         this.openDelayTicks = cfg.getInt("settings.open-delay-ticks", 15);
         this.page1Title = mm.deserialize(cfg.getString(
                 "settings.gui-title",
-                "<gradient:#7C3AED:#EC4899><bold>✦ CHAOS SMP — ПРИВЕТСТВЕННАЯ ПАНЕЛЬ ✦</bold></gradient>"
+                "<gradient:#991B1B:#EF4444><bold>✦ CHAOS SMP — ПРИВЕТСТВЕННАЯ ПАНЕЛЬ ✦</bold></gradient>"
         ));
         this.page2Title = mm.deserialize(cfg.getString(
                 "settings.page2-title",
-                "<gradient:#6366F1:#A855F7><bold>✦ CHAOS SMP — ПРАВИЛА И КОМАНДЫ ✦</bold></gradient>"
+                "<gradient:#7F1D1D:#F87171><bold>✦ CHAOS SMP — ПРАВИЛА И КОМАНДЫ ✦</bold></gradient>"
         ));
         this.chatPrefix = cfg.getString(
                 "settings.chat-prefix",
-                "<dark_purple><bold>[</bold><light_purple>Chaos SMP<dark_purple><bold>]</bold> <gray>"
+                "<dark_red><bold>[</bold><red>Chaos SMP<dark_red><bold>]</bold> <gray>"
         );
         this.welcomeClosedMessage = cfg.getString(
                 "settings.welcome-closed-message",
-                "Добро пожаловать в игру! Открыть панель снова: <white>/menu</white>."
+                "Добро пожаловать в игру! Открыть панель снова: <white>/welcomemenu</white>."
         );
         this.reopenMessage = cfg.getString(
                 "settings.reopen-message",
-                "Информационная панель <light_purple>Chaos SMP</light_purple> открыта."
+                "Информационная панель <red>Chaos SMP</red> открыта."
         );
     }
 
@@ -124,9 +124,6 @@ public class WelcomeMenu implements CommandExecutor, Listener {
         return welcomedPlayers.contains(uuid);
     }
 
-    /**
-     * Вызывайте после успешной регистрации нового игрока.
-     */
     public void handleFirstRegistration(Player player) {
         if (hasSeenWelcome(player.getUniqueId())) {
             return;
@@ -142,7 +139,7 @@ public class WelcomeMenu implements CommandExecutor, Listener {
     public void openPageOne(Player player) {
         PanelBuilder builder = new PanelBuilder(54, page1Title)
                 .fillAll(Material.BLACK_STAINED_GLASS_PANE, " ")
-                .applyDecorativeFrame(Material.PURPLE_STAINED_GLASS_PANE, Material.MAGENTA_STAINED_GLASS_PANE, Material.AMETHYST_BLOCK)
+                .applyDecorativeFrame(Material.RED_STAINED_GLASS_PANE, Material.BROWN_STAINED_GLASS_PANE, Material.REDSTONE_BLOCK)
                 .setHeaderBanner(4, buildPlayerHeaderCard(player))
                 .setSlot(SLOT_SERVER_INFO, buildServerInfoCard(player))
                 .setSlot(SLOT_CORE_INFO, buildCoreInfoCard())
@@ -157,7 +154,7 @@ public class WelcomeMenu implements CommandExecutor, Listener {
     public void openPageTwo(Player player) {
         PanelBuilder builder = new PanelBuilder(54, page2Title)
                 .fillAll(Material.BLACK_STAINED_GLASS_PANE, " ")
-                .applyDecorativeFrame(Material.BLUE_STAINED_GLASS_PANE, Material.PURPLE_STAINED_GLASS_PANE, Material.CRYING_OBSIDIAN)
+                .applyDecorativeFrame(Material.RED_STAINED_GLASS_PANE, Material.BLACK_STAINED_GLASS_PANE, Material.NETHER_WART_BLOCK)
                 .setHeaderBanner(4, buildDetailBanner())
                 .setSlot(20, buildExtendedPluginsCard())
                 .setSlot(22, buildExtendedCoreCard())
@@ -171,10 +168,10 @@ public class WelcomeMenu implements CommandExecutor, Listener {
     private ItemStack buildPlayerHeaderCard(Player player) {
         return createStyledItem(
                 Material.NETHER_STAR,
-                "<gradient:#E879F9:#818CF8><bold>✦ " + plugin.getConfig().getString("server-info.name", "Chaos SMP") + " ✦</bold></gradient>",
+                "<gradient:#EF4444:#FCA5A5><bold>✦ " + plugin.getConfig().getString("server-info.name", "Chaos SMP") + " ✦</bold></gradient>",
                 List.of(
                         "<gray>Игрок:</gray> <white>" + player.getName() + "</white>",
-                        "<gray>Страница:</gray> <light_purple>1 / 2</light_purple> <dark_gray>(Общий обзор)</dark_gray>",
+                        "<gray>Страница:</gray> <red>1 / 2</red> <dark_gray>(Общий обзор)</dark_gray>",
                         "",
                         "<gray>Изучите ядро, плагины и информацию о сервере.</gray>"
                 ),
@@ -184,14 +181,14 @@ public class WelcomeMenu implements CommandExecutor, Listener {
 
     private ItemStack buildDetailBanner() {
         return createStyledItem(
-                Material.ENDER_EYE,
-                "<gradient:#38BDF8:#C084FC><bold>✦ ПОДРОБНЫЙ СПРАВОЧНИК ✦</bold></gradient>",
+                Material.BLAZE_POWDER,
+                "<gradient:#DC2626:#FB923C><bold>✦ ПОДРОБНЫЙ СПРАВОЧНИК ✦</bold></gradient>",
                 List.of(
-                        "<gray>Страница:</gray> <aqua>2 / 2</aqua> <dark_gray>(Правила, команды и система)</dark_gray>",
+                        "<gray>Страница:</gray> <red>2 / 2</red> <dark_gray>(Правила, команды и система)</dark_gray>",
                         "",
                         "<gray>Всё важное для комфортного старта на сервере.</gray>"
                 ),
-                false
+                true
         );
     }
 
@@ -210,7 +207,7 @@ public class WelcomeMenu implements CommandExecutor, Listener {
 
         return createStyledItem(
                 Material.COMPASS,
-                "<gradient:#F472B6:#C084FC><bold>Информация о сервере</bold></gradient>",
+                "<gradient:#EF4444:#F87171><bold>Информация о сервере</bold></gradient>",
                 formatted,
                 false
         );
@@ -232,7 +229,7 @@ public class WelcomeMenu implements CommandExecutor, Listener {
 
         return createStyledItem(
                 Material.BEACON,
-                cfg.getString("core-info.title", "<aqua><bold>Ядро и производительность</bold></aqua>"),
+                cfg.getString("core-info.title", "<red><bold>Ядро и производительность</bold></red>"),
                 formatted,
                 false
         );
@@ -246,11 +243,11 @@ public class WelcomeMenu implements CommandExecutor, Listener {
         lore.add("");
         lore.addAll(items);
         lore.add("");
-        lore.add("<yellow>▸ Нажмите, чтобы открыть подробную страницу</yellow>");
+        lore.add("<red>▸ Нажмите, чтобы открыть подробную страницу</red>");
 
         return createStyledItem(
                 Material.ENCHANTED_BOOK,
-                cfg.getString("plugins-info.title", "<light_purple><bold>Плагины и системы</bold></light_purple>"),
+                cfg.getString("plugins-info.title", "<gradient:#DC2626:#FB7185><bold>Плагины и системы</bold></gradient>"),
                 lore,
                 true
         );
@@ -276,15 +273,15 @@ public class WelcomeMenu implements CommandExecutor, Listener {
         List<String> lore = List.of(
                 "<gray>Как работают ключевые системы:</gray>",
                 "",
-                "<light_purple>1.</light_purple> <white>ChaosNull</white> <gray>— группы, механики NULL и интерактивы.</gray>",
-                "<light_purple>2.</light_purple> <white>ExecutableItems</white> <gray>— кастомная броня, элитры, булава и тотемы.</gray>",
-                "<light_purple>3.</light_purple> <white>Simple Voice Chat</white> <gray>— голосовой чат и группы в игре.</gray>",
-                "<light_purple>4.</light_purple> <white>SternalBoard</white> <gray>— актуальный статус сервера и игрока.</gray>"
+                "<red>1.</red> <white>ChaosNull</white> <gray>— группы, механики NULL и интерактивы.</gray>",
+                "<red>2.</red> <white>ExecutableItems</white> <gray>— кастомная броня, элитры, булава и тотемы.</gray>",
+                "<red>3.</red> <white>Simple Voice Chat</white> <gray>— голосовой чат и группы в игре.</gray>",
+                "<red>4.</red> <white>SternalBoard</white> <gray>— актуальный статус сервера и игрока.</gray>"
         );
 
         return createStyledItem(
                 Material.BOOKSHELF,
-                "<light_purple><bold>Архитектура плагинов</bold></light_purple>",
+                "<red><bold>Архитектура плагинов</bold></red>",
                 lore,
                 false
         );
@@ -299,15 +296,15 @@ public class WelcomeMenu implements CommandExecutor, Listener {
         List<String> lore = List.of(
                 "<gray>Технические параметры:</gray>",
                 "",
-                "<aqua>•</aqua> <gray>Адрес:</gray> <white>" + ip + "</white>",
-                "<aqua>•</aqua> <gray>Ядро:</gray> <white>" + kernel + "</white>",
-                "<aqua>•</aqua> <gray>Версия:</gray> <white>" + version + "</white>",
-                "<aqua>•</aqua> <gray>Клиент:</gray> <white>Рекомендуется 1.21.11 + Voice Chat</white>"
+                "<red>•</red> <gray>Адрес:</gray> <white>" + ip + "</white>",
+                "<red>•</red> <gray>Ядро:</gray> <white>" + kernel + "</white>",
+                "<red>•</red> <gray>Версия:</gray> <white>" + version + "</white>",
+                "<red>•</red> <gray>Клиент:</gray> <white>Рекомендуется 1.21.11 + Voice Chat</white>"
         );
 
         return createStyledItem(
                 Material.REDSTONE_LAMP,
-                "<aqua><bold>Технические параметры</bold></aqua>",
+                "<red><bold>Технические параметры</bold></red>",
                 lore,
                 false
         );
@@ -317,14 +314,14 @@ public class WelcomeMenu implements CommandExecutor, Listener {
         List<String> lore = List.of(
                 "<gray>Памятка перед выходом в мир:</gray>",
                 "",
-                "<gold>•</gold> <gray>Повторное открытие панели:</gray> <white>/menu</white>",
-                "<gold>•</gold> <gray>Голосовой чат:</gray> <white>проверьте микрофон на клавише V</white>",
-                "<gold>•</gold> <gray>Честная игра без читов и сторонних преимуществ.</gray>"
+                "<red>•</red> <gray>Повторное открытие панели:</gray> <white>/welcomemenu</white>",
+                "<red>•</red> <gray>Голосовой чат:</gray> <white>проверьте микрофон на клавише V</white>",
+                "<red>•</red> <gray>Честная игра без читов и сторонних преимуществ.</gray>"
         );
 
         return createStyledItem(
                 Material.SHIELD,
-                "<gold><bold>Кодекс выживания</bold></gold>",
+                "<dark_red><bold>Кодекс выживания</bold></dark_red>",
                 lore,
                 false
         );
@@ -333,8 +330,8 @@ public class WelcomeMenu implements CommandExecutor, Listener {
     private ItemStack buildConfirmButton() {
         FileConfiguration cfg = plugin.getConfig();
         return createStyledItem(
-                Material.EMERALD_BLOCK,
-                cfg.getString("confirm-button.title", "<green><bold>✔ Понятно, начать игру!</bold></green>"),
+                Material.REDSTONE_BLOCK,
+                cfg.getString("confirm-button.title", "<gradient:#EF4444:#F97316><bold>✔ Понятно, начать игру!</bold></gradient>"),
                 cfg.getStringList("confirm-button.lore"),
                 true
         );
@@ -342,8 +339,8 @@ public class WelcomeMenu implements CommandExecutor, Listener {
 
     private ItemStack buildNextPageButton() {
         return createStyledItem(
-                Material.ARROW,
-                "<light_purple><bold>Следующая страница ➔</bold></light_purple>",
+                Material.SPECTRAL_ARROW,
+                "<red><bold>Следующая страница ➔</bold></red>",
                 List.of("<gray>Перейти к подробному справочнику (2/2)</gray>"),
                 false
         );
@@ -352,7 +349,7 @@ public class WelcomeMenu implements CommandExecutor, Listener {
     private ItemStack buildPrevPageButton() {
         return createStyledItem(
                 Material.ARROW,
-                "<light_purple><bold>⬅ Предыдущая страница</bold></light_purple>",
+                "<red><bold>⬅ Предыдущая страница</bold></red>",
                 List.of("<gray>Вернуться на главную панель (1/2)</gray>"),
                 false
         );
@@ -425,13 +422,13 @@ public class WelcomeMenu implements CommandExecutor, Listener {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (!(sender instanceof Player player)) {
-            sender.sendMessage("Команда /menu доступна только игрокам.");
+            sender.sendMessage("Команда /welcomemenu доступна только игрокам.");
             return true;
         }
 
         if (args.length > 0 && args[0].equalsIgnoreCase("reload") && (player.isOp() || player.hasPermission("chaoswelcome.admin"))) {
             reloadAll();
-            player.sendMessage(mm.deserialize(chatPrefix + "<green>Конфигурация и приветственная панель перезагружены.</green>"));
+            player.sendMessage(mm.deserialize(chatPrefix + "<red>Конфигурация и приветственная панель перезагружены.</red>"));
             return true;
         }
 
@@ -471,11 +468,11 @@ public class WelcomeMenu implements CommandExecutor, Listener {
                     int slot = row * 9 + col;
                     boolean isCorner = isTopOrBottom && isLeftOrRight;
                     if (isCorner) {
-                        inventory.setItem(slot, createStyledItem(cornerAccent, "<light_purple>✦", List.of(), true));
+                        inventory.setItem(slot, createStyledItem(cornerAccent, "<red>✦", List.of(), true));
                     } else if ((row + col) % 2 == 0) {
-                        inventory.setItem(slot, createStyledItem(primaryPane, "<dark_purple>▪", List.of(), false));
+                        inventory.setItem(slot, createStyledItem(primaryPane, "<dark_red>▪", List.of(), false));
                     } else {
-                        inventory.setItem(slot, createStyledItem(secondaryPane, "<light_purple>▪", List.of(), false));
+                        inventory.setItem(slot, createStyledItem(secondaryPane, "<red>▪", List.of(), false));
                     }
                 }
             }
