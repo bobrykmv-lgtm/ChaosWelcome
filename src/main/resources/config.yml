@@ -1,0 +1,54 @@
+settings:
+  open-delay-ticks: 15
+  gui-title: "<gradient:#7C3AED:#EC4899><bold>✦ CHAOS SMP — ПРИВЕТСТВЕННАЯ ПАНЕЛЬ ✦</bold></gradient>"
+  page2-title: "<gradient:#6366F1:#A855F7><bold>✦ CHAOS SMP — ПРАВИЛА И КОМАНДЫ ✦</bold></gradient>"
+  chat-prefix: "<dark_purple><bold>[</bold><light_purple>Chaos SMP<dark_purple><bold>]</bold> <gray>"
+  welcome-closed-message: "Добро пожаловать в игру! Открыть панель снова: <white>/menu</white>."
+  reopen-message: "Информационная панель <light_purple>Chaos SMP</light_purple> открыта."
+
+server-info:
+  name: "Chaos SMP"
+  ip: "chaossmpgood.mcsh.gg"
+  format: "Приватное выживание с фракциями, событиями и тайнами"
+  description:
+    - "<gray>Добро пожаловать на <white>Chaos SMP</white>, <light_purple>%player%</light_purple>!</gray>"
+    - ""
+    - "<light_purple>▸</light_purple> <gray>IP:</gray> <aqua>%ip%</aqua>"
+    - "<light_purple>▸</light_purple> <gray>Формат:</gray> <white>%format%</white>"
+    - "<light_purple>▸</light_purple> <gray>Атмосфера:</gray> <white>Кастомные механики, фракции и насыщенный SMP</white>"
+
+core-info:
+  title: "<aqua><bold>Ядро и производительность</bold></aqua>"
+  kernel: "LeafMC (Paper Fork)"
+  version: "1.21.11 (Java 21)"
+  performance: "Оптимизированный игровой цикл и стабильный TPS"
+  notes:
+    - "<gray>Техническая основа сервера:</gray>"
+    - ""
+    - "<aqua>▸</aqua> <gray>Ядро:</gray> <white>%kernel%</white>"
+    - "<aqua>▸</aqua> <gray>Версия:</gray> <white>%version%</white>"
+    - "<aqua>▸</aqua> <gray>Состояние:</gray> <green>%performance%</green>"
+    - "<aqua>▸</aqua> <gray>Режим:</gray> <white>Чистая логика без тяжёлых пакетов маскировки</white>"
+
+plugins-info:
+  title: "<light_purple><bold>Установленные плагины и системы</bold></light_purple>"
+  items:
+    - "<light_purple>◆</light_purple> <white>ChaosNull</white> <dark_gray>—</dark_gray> <gray>фракция NULL, группы, невидимость и артефакты</gray>"
+    - "<light_purple>◆</light_purple> <white>ExecutableItems</white> <dark_gray>—</dark_gray> <gray>кастомная броня, элитры, булава и тотемы</gray>"
+    - "<light_purple>◆</light_purple> <white>Simple Voice Chat</white> <dark_gray>—</dark_gray> <gray>голосовой чат в игре (клавиша V)</gray>"
+    - "<light_purple>◆</light_purple> <white>SternalBoard</white> <dark_gray>—</dark_gray> <gray>боковая информационная панель</gray>"
+    - "<light_purple>◆</light_purple> <white>ChaosWelcome</white> <dark_gray>—</dark_gray> <gray>стартовая панель и справочник новичка</gray>"
+
+rules-and-commands:
+  title: "<gold><bold>Правила и полезные команды</bold></gold>"
+  entries:
+    - "<gold>▸</gold> <white>/menu</white> <gray>— открыть эту панель в любой момент</gray>"
+    - "<gold>▸</gold> <white>Клавиша V</white> <gray>— настройка микрофона и голосового чата</gray>"
+    - "<gold>▸</gold> <red>Запрещено:</red> <gray>читы, X-Ray, дюпы и вредоносные эксплойты</gray>"
+    - "<gold>▸</gold> <green>Разрешено:</red> <gray>союзы, рейды, фракции и честный SMP</gray>"
+
+confirm-button:
+  title: "<green><bold>✔ Понятно, начать игру!</bold></green>"
+  lore:
+    - "<gray>Сохраняет отметку о просмотре панели</gray>"
+    - "<gray>и закрывает стартовое меню.</gray>"
